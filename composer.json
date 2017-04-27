@@ -1,0 +1,12 @@
+{
+    "name": "conlabz/magento2-module-teasers",
+    "description": "Magento 2 Teasers module",
+    "type": "magento2-module",
+    "authors": [
+        {
+            "name": "Cornelius Adams",
+            "email": "ca@conlabz.de"
+        }
+    ],
+    "require": {}
+}
