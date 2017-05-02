@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
    <preference for="Conlabz\Teasers\Api\Data\TeaserInterface" type="Conlabz\Teasers\Model\Teaser" />
+   <preference for="Conlabz\Teasers\Api\Data\TeaserSearchResultsInterface" type="Magento\Framework\Api\SearchResults" />
+   <preference for="Conlabz\Teasers\Api\TeaserRepositoryInterface" type="Conlabz\Teasers\Model\TeaserRepository" />
 </config>

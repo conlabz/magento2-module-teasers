@@ -11,6 +11,7 @@ namespace Conlabz\Teasers\Model;
 
 use Conlabz\Teasers\Api\Data\TeaserInterface;
 use Conlabz\Teasers\Api\Data\TeaserSearchResultsInterface;
+use Conlabz\Teasers\Api\Data\TeaserSearchResultsInterfaceFactory;
 use Conlabz\Teasers\Api\TeaserRepositoryInterface;
 use Conlabz\Teasers\Model\ResourceModel\Teaser\Collection;
 use Conlabz\Teasers\Model\ResourceModel\Teaser\CollectionFactory;
@@ -42,6 +43,25 @@ class TeaserRepository implements TeaserRepositoryInterface
      * @var CollectionFactory
      */
     protected $teaserCollectionFactory;
+
+    /**
+     * TeaserRepository constructor.
+     * @param ResourceModel\Teaser $resource
+     * @param TeaserFactory $teaserFactory
+     * @param TeaserSearchResultsInterfaceFactory $searchResultsFactory
+     * @param CollectionFactory $teaserCollectionFactory
+     */
+    public function __construct(
+        ResourceModel\Teaser $resource,
+        TeaserFactory $teaserFactory,
+        TeaserSearchResultsInterfaceFactory $searchResultsFactory,
+        CollectionFactory $teaserCollectionFactory
+    ) {
+        $this->resource = $resource;
+        $this->teaserFactory = $teaserFactory;
+        $this->searchResultsFactory = $searchResultsFactory;
+        $this->teaserCollectionFactory = $teaserCollectionFactory;
+    }
 
     /**
      * @inheritDoc
@@ -98,6 +118,8 @@ class TeaserRepository implements TeaserRepositoryInterface
         }
         $collection->setCurPage($searchCriteria->getCurrentPage());
         $collection->setPageSize($searchCriteria->getPageSize());
+
+        $searchResults->setItems($collection->getItems());
 
         return $searchResults;
     }

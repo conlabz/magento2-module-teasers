@@ -97,4 +97,89 @@ class Teaser extends AbstractModel implements TeaserInterface, IdentityInterface
     {
         return $this->setData(self::IS_ACTIVE, 0);
     }
+
+    /**
+     * @return string
+     */
+    public function getText()
+    {
+        return $this->_getData(self::TEXT);
+    }
+
+    /**
+     * @return int
+     */
+    public function getSortOrder()
+    {
+        return $this->_getData(self::SORT_ORDER);
+    }
+
+    /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return $this->_getData(self::URL);
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getUrlTarget()
+    {
+        return $this->_getData(self::URL_TARGET);
+    }
+
+    /**
+     * @param string $text
+     * @return mixed
+     */
+    public function setText($text)
+    {
+        return $this->setData(self::TEXT, $text);
+    }
+
+    /**
+     * @param int $sortOrder
+     * @return mixed
+     */
+    public function setSortOrder($sortOrder)
+    {
+        return $this->setData(self::SORT_ORDER, $sortOrder);
+    }
+
+    /**
+     * @param string $url
+     * @return mixed
+     */
+    public function setUrl($url)
+    {
+        return $this->setData(self::URL, $url);
+    }
+
+    /**
+     * @param mixed $urlTarget
+     * @return mixed
+     */
+    public function setUrlTarget($urlTarget)
+    {
+        return $this->setData(self::URL_TARGET, $urlTarget);
+    }
+
+    /**
+     * @return array|int[]
+     */
+    public function getStores()
+    {
+        return explode(',', $this->_getData(self::STORES));
+    }
+
+    /**
+     * @param array $stores
+     * @return mixed
+     */
+    public function setStores(array $stores)
+    {
+        return $this->setData(self::STORES, implode(',', $stores));
+    }
 }

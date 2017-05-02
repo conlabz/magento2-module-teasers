@@ -3,7 +3,11 @@
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceBlock name="content">
-            <block template="list.phtml" class="Conlabz\Teasers\Block\Main" name="teasers_block_main"/>
+            <block template="list.phtml" class="Conlabz\Teasers\Block\Main" name="teasers_block_main">
+                <arguments>
+                    <argument name="teaser_type" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
         </referenceBlock>
     </body>
 </page>

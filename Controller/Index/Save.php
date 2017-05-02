@@ -9,6 +9,7 @@
 namespace Conlabz\Teasers\Controller\Index;
 
 
+use Conlabz\Teasers\Api\TeaserRepositoryInterface;
 use Conlabz\Teasers\Model\Teaser;
 use Conlabz\Teasers\Model\TeaserFactory;
 use Magento\Framework\App\Action\Action;
@@ -34,18 +35,24 @@ class Save extends Action
      */
     protected $teaserFactory;
 
+    /**
+     * @var TeaserRepositoryInterface
+     */
+    protected $teaserRepository;
+
     public function __construct(
         Context $context,
         PageFactory $pageResultFactory,
         EntityManager $entityManager,
-        TeaserFactory $teaserFactory
+        TeaserFactory $teaserFactory,
+        TeaserRepositoryInterface $teaserRepository
     ) {
         parent::__construct($context);
         $this->pageFactory = $pageResultFactory;
         $this->entityManager = $entityManager;
         $this->teaserFactory = $teaserFactory;
+        $this->teaserRepository = $teaserRepository;
     }
-
 
     /**
      * @inheritDoc
@@ -58,7 +65,7 @@ class Save extends Action
             ->setTitle('Lorem Ipsum')
             ->setIsActive(1);
 
-        $teaser->save();
+        $this->teaserRepository->save($teaser);
 
         return $this->pageFactory->create();
     }
