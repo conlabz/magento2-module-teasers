@@ -62,6 +62,7 @@ class Save extends Action
         $teaser = $this->teaserFactory->create();
 
         $teaser->setImage('some-image.jpg')
+            ->setStores([0, 1])
             ->setTitle('Lorem Ipsum')
             ->setIsActive(1);
 
