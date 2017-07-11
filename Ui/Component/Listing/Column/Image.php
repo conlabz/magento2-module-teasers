@@ -1,49 +1,68 @@
 <?php
+
 /**
- * @package Conlabz_Teasers
- * @author Cornelius Adams (conlabz GmbH) <cornelius.adams@conlabz.de>
+ * Conlabz
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the Conlabz.com license that is
+ * available through the world-wide-web at this URL:
+ * http://www.conlabz.com/license-agreement.html
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to newer
+ * version in the future.
+ *
+ * @category    Conlabz
+ * @package     Conlabz_BannerSlider
+ * @copyright   Copyright (c) 2012 Conlabz (http://www.conlabz.com/)
+ * @license     http://www.conlabz.com/license-agreement.html
  */
 
-namespace Conlabz\Teasers\Ui\Component\Listing\Column;
+namespace Conlabz\Bannerslider\Ui\Component\Listing\Column;
 
-
-use Conlabz\Teasers\Helper\Data;
-use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
-use Magento\Ui\Component\Listing\Columns\Column;
+use Magento\Framework\View\Element\UiComponent\ContextInterface;
 
-class Image extends Column
+/**
+ * @category Conlabz
+ * @package  Conlabz_Storelocator
+ * @module   Storelocator
+ * @author   Conlabz Developer
+ */
+class Image extends \Conlabz\Bannerslider\Ui\Component\Listing\Column\AbstractColumn
 {
+    /**
+     * default width and height image.
+     */
+    const IMAGE_WIDTH = '70%';
     const IMAGE_HEIGHT = '60';
+    const IMAGE_STYLE = 'display: block;margin: auto;';
 
     /**
-     * @var Data
+     * @var \Magento\Store\Model\StoreManagerInterface
      */
-    protected $helper;
+    protected $_storeManager;
 
+    /**
+     * Constructor.
+     *
+     * @param ContextInterface   $context
+     * @param UiComponentFactory $uiComponentFactory
+     * @param array              $components
+     * @param array              $data
+     */
     public function __construct(
         ContextInterface $context,
         UiComponentFactory $uiComponentFactory,
-        Data $helper,
+        \Magento\Framework\Filesystem $filesystem,
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
         array $components = [],
         array $data = []
     ) {
         parent::__construct($context, $uiComponentFactory, $components, $data);
-        $this->helper = $helper;
-    }
-
-    /**
-     * @param array $dataSource
-     * @return array
-     */
-    public function prepareDataSource(array $dataSource)
-    {
-        if (isset($dataSource['data']['items'])) {
-            foreach ($dataSource['data']['items'] as &$item) {
-                $this->_prepareItem($item);
-            }
-        }
-        return $dataSource;
+        $this->_storeManager = $storeManager;
     }
 
     /**
@@ -53,22 +72,27 @@ class Image extends Column
      *
      * @return array
      */
-    protected function _prepareItem(array &$item)
+    protected function _prepareItem(array & $item)
     {
-        $height = self::IMAGE_HEIGHT;
-        $name   = $this->getData('name');
-        if (isset($item[$name])) {
-            if ($item[$name]) {
-                $srcImage = $this->helper->getImageUrl($item[$name]);
-                $item[$name] = sprintf(
-                    '<img src="%s" height="%s" />',
+        $width = $this->hasData('width') ? $this->getWidth() : self::IMAGE_WIDTH;
+        $height = $this->hasData('height') ? $this->getHeight() : self::IMAGE_HEIGHT;
+        $style = $this->hasData('style') ? $this->getStyle() : self::IMAGE_STYLE;
+        if (isset($item[$this->getData('name')])) {
+            if ($item[$this->getData('name')]) {
+                $srcImage = $this->_storeManager->getStore()
+                        ->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA) . $item[$this->getData('name')];
+                $item[$this->getData('name')] = sprintf(
+                    '<img src="%s"  width="%s" height="%s" style="%s" />',
                     $srcImage,
-                    $height
+                    $width,
+                    $height,
+                    $style
                 );
             } else {
-                $item[$name] = '';
+                $item[$this->getData('name')] = '';
             }
         }
+
         return $item;
     }
 }

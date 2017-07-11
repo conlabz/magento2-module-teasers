@@ -1,12 +1,22 @@
 {
-    "name": "conlabz/magento2-module-teasers",
-    "description": "Magento 2 Teasers module",
+    "name": "conlabz/magento2-module-bannerslider",
+    "description": "N/A",
+    "require": {
+        "php": "~5.5.0|~5.6.0|~7.0.0"
+    },
     "type": "magento2-module",
-    "authors": [
-        {
-            "name": "Cornelius Adams",
-            "email": "ca@conlabz.de"
-        }
+    "version": "1.8.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
     ],
-    "require": {}
+    "authors": [],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Conlabz\\Bannerslider\\": ""
+        }
+    }
 }

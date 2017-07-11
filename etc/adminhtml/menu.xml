@@ -1,5 +1,44 @@
 <?xml version="1.0"?>
+<!--
+/**
+ * Conlabz
+ *
+ * NOTICE OF LICENSE
+ *
+ * This source file is subject to the Conlabz.com license that is
+ * available through the world-wide-web at this URL:
+ * http://www.conlabz.com/license-agreement.html
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this extension to newer
+ * version in the future.
+ *
+ * @category    Conlabz
+ * @package     Conlabz_Bannerslider
+ * @copyright   Copyright (c) 2012 Conlabz (http://www.conlabz.com/)
+ * @license     http://www.conlabz.com/license-agreement.html
+ */
+-->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
-    <add id="Conlabz_Teasers::teaser" resource="Conlabz_Teasers::teaser" title="Teaser" action="teasers/index/index" module="Conlabz_Teasers" sortOrder="10" parent="Magento_Backend::content" dependsOnModule="Magento_Backend"/></menu>
+    	<add id="Conlabz_Bannerslider::bannerslider" title="Banner Slider" module="Conlabz_Bannerslider" sortOrder="10" resource="Conlabz_Bannerslider::bannerslider" parent="Magento_Backend::content"/>
+
+        <!-- Conlabz_Bannerslider::bannerslider_bannerslider -->
+
+		<add id="Conlabz_Bannerslider::bannerslider_sliders" title="Manage Sliders" module="Conlabz_Bannerslider" sortOrder="10" parent="Conlabz_Bannerslider::bannerslider" action="bannerslideradmin/slider" resource="Conlabz_Bannerslider::bannerslider_sliders"/>
+
+        <add id="Conlabz_Bannerslider::bannerslider_banners" title="Manage Banners" module="Conlabz_Bannerslider" sortOrder="10" parent="Conlabz_Bannerslider::bannerslider" action="bannerslideradmin/banner" resource="Conlabz_Bannerslider::bannerslider_banners"/>
+
+        <add id="Conlabz_Bannerslider::bannerslider_coreslider" title="Preview Slider Styles" module="Conlabz_Bannerslider" sortOrder="10" parent="Conlabz_Bannerslider::bannerslider" action="bannerslideradmin/coreslider" resource="Conlabz_Bannerslider::bannerslider_coreslider"/>
+
+        <!-- Conlabz_Bannerslider::bannerslider_reports -->
+        <add id="Conlabz_Bannerslider::bannerslider_reports_perslider" title="Reports Per Slider" module="Conlabz_Bannerslider" sortOrder="10" parent="Conlabz_Bannerslider::bannerslider" action="bannerslideradmin/report" resource="Conlabz_Bannerslider::bannerslider_reports_perslider"/>
+        <add id="Conlabz_Bannerslider::bannerslider_reports_allslider" title="Reports All Sliders" module="Conlabz_Bannerslider" sortOrder="10" parent="Conlabz_Bannerslider::bannerslider" action="bannerslideradmin/report/banner" resource="Conlabz_Bannerslider::bannerslider_reports_allslider"/>
+        <!-- End Conlabz_Bannerslider::bannerslider_reports -->
+
+        <add id="Conlabz_Bannerslider::settings" title="Settings" module="Conlabz_Bannerslider" sortOrder="20" parent="Conlabz_Bannerslider::bannerslider" action="adminhtml/system_config/edit/section/bannerslider" resource="Conlabz_Bannerslider::settings"/>
+
+        <!-- End Conlabz_Bannerslider::bannerslider_bannerslider -->
+    </menu>
 </config>
